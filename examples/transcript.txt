@@ -1,0 +1,12 @@
+Amina: Good morning everyone. This is our weekly retail operations review across Gulf branches.
+Amina: We agreed to use a read-only integration for the Riyadh and Jeddah branch pilot.
+Omar: The vendor API is unavailable until the access token arrives.
+Amina: I will send a revised implementation plan by Friday.
+Leila: Omar will prepare the staging environment by Monday.
+Omar: We need to confirm the ERP approval export schema with the client.
+Leila: I will test the export on 2027-01-05.
+Amina: Who is responsible for the existing approval workflow?
+Leila: The service currently exports CSV records from each branch.
+Omar: We might exceed the API rate limit during a large import.
+Amina: Please review the security checklist before Thursday.
+Leila: We decided to keep manual review for every AI-suggested task.

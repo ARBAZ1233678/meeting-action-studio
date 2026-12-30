@@ -1,0 +1,209 @@
+{
+  "summary": [
+    {
+      "text": "We agreed to use a read-only integration for the Riyadh and Jeddah branch pilot.",
+      "source_id": "L002",
+      "quote": "We agreed to use a read-only integration for the Riyadh and Jeddah branch pilot.",
+      "speaker": "Amina",
+      "owner": null,
+      "deadline": null,
+      "status": "pending"
+    },
+    {
+      "text": "We might exceed the API rate limit during a large import.",
+      "source_id": "L010",
+      "quote": "We might exceed the API rate limit during a large import.",
+      "speaker": "Omar",
+      "owner": null,
+      "deadline": null,
+      "status": "pending"
+    },
+    {
+      "text": "We decided to keep manual review for every AI-suggested task.",
+      "source_id": "L012",
+      "quote": "We decided to keep manual review for every AI-suggested task.",
+      "speaker": "Leila",
+      "owner": null,
+      "deadline": null,
+      "status": "pending"
+    }
+  ],
+  "actions": [
+    {
+      "text": "I will send a revised implementation plan by Friday.",
+      "source_id": "L004",
+      "quote": "I will send a revised implementation plan by Friday.",
+      "speaker": "Amina",
+      "owner": "Amina",
+      "deadline": "Friday",
+      "status": "pending",
+      "model_score": 0.87
+    },
+    {
+      "text": "Omar will prepare the staging environment by Monday.",
+      "source_id": "L005",
+      "quote": "Omar will prepare the staging environment by Monday.",
+      "speaker": "Leila",
+      "owner": "Omar",
+      "deadline": "Monday",
+      "status": "pending",
+      "model_score": 0.792
+    },
+    {
+      "text": "We need to confirm the ERP approval export schema with the client.",
+      "source_id": "L006",
+      "quote": "We need to confirm the ERP approval export schema with the client.",
+      "speaker": "Omar",
+      "owner": null,
+      "deadline": null,
+      "status": "pending",
+      "model_score": 0.626
+    },
+    {
+      "text": "I will test the export on 2027-01-05.",
+      "source_id": "L007",
+      "quote": "I will test the export on 2027-01-05.",
+      "speaker": "Leila",
+      "owner": "Leila",
+      "deadline": "2027-01-05",
+      "status": "pending",
+      "model_score": 0.664
+    },
+    {
+      "text": "Please review the security checklist before Thursday.",
+      "source_id": "L011",
+      "quote": "Please review the security checklist before Thursday.",
+      "speaker": "Amina",
+      "owner": null,
+      "deadline": "Thursday",
+      "status": "pending",
+      "model_score": 0.761
+    }
+  ],
+  "decisions": [
+    {
+      "text": "We agreed to use a read-only integration for the Riyadh and Jeddah branch pilot.",
+      "source_id": "L002",
+      "quote": "We agreed to use a read-only integration for the Riyadh and Jeddah branch pilot.",
+      "speaker": "Amina",
+      "owner": null,
+      "deadline": null,
+      "status": "pending",
+      "model_score": 0.663
+    },
+    {
+      "text": "We decided to keep manual review for every AI-suggested task.",
+      "source_id": "L012",
+      "quote": "We decided to keep manual review for every AI-suggested task.",
+      "speaker": "Leila",
+      "owner": null,
+      "deadline": null,
+      "status": "pending",
+      "model_score": 0.763
+    }
+  ],
+  "risks": [
+    {
+      "text": "The vendor API is unavailable until the access token arrives.",
+      "source_id": "L003",
+      "quote": "The vendor API is unavailable until the access token arrives.",
+      "speaker": "Omar",
+      "owner": null,
+      "deadline": null,
+      "status": "pending",
+      "model_score": 0.848
+    },
+    {
+      "text": "We might exceed the API rate limit during a large import.",
+      "source_id": "L010",
+      "quote": "We might exceed the API rate limit during a large import.",
+      "speaker": "Omar",
+      "owner": null,
+      "deadline": null,
+      "status": "pending",
+      "model_score": 0.682
+    }
+  ],
+  "questions": [
+    {
+      "text": "Who is responsible for the existing approval workflow?",
+      "source_id": "L008",
+      "quote": "Who is responsible for the existing approval workflow?",
+      "speaker": "Amina",
+      "owner": null,
+      "deadline": null,
+      "status": "pending",
+      "model_score": 0.292
+    }
+  ],
+  "engine": "local-ml",
+  "engine_label": "Local ML · TF-IDF + logistic regression",
+  "schema_version": "1.0",
+  "transcript_lines": 12,
+  "source": [
+    {
+      "id": "L001",
+      "speaker": "Amina",
+      "text": "Good morning everyone. This is our weekly retail operations review across Gulf branches."
+    },
+    {
+      "id": "L002",
+      "speaker": "Amina",
+      "text": "We agreed to use a read-only integration for the Riyadh and Jeddah branch pilot."
+    },
+    {
+      "id": "L003",
+      "speaker": "Omar",
+      "text": "The vendor API is unavailable until the access token arrives."
+    },
+    {
+      "id": "L004",
+      "speaker": "Amina",
+      "text": "I will send a revised implementation plan by Friday."
+    },
+    {
+      "id": "L005",
+      "speaker": "Leila",
+      "text": "Omar will prepare the staging environment by Monday."
+    },
+    {
+      "id": "L006",
+      "speaker": "Omar",
+      "text": "We need to confirm the ERP approval export schema with the client."
+    },
+    {
+      "id": "L007",
+      "speaker": "Leila",
+      "text": "I will test the export on 2027-01-05."
+    },
+    {
+      "id": "L008",
+      "speaker": "Amina",
+      "text": "Who is responsible for the existing approval workflow?"
+    },
+    {
+      "id": "L009",
+      "speaker": "Leila",
+      "text": "The service currently exports CSV records from each branch."
+    },
+    {
+      "id": "L010",
+      "speaker": "Omar",
+      "text": "We might exceed the API rate limit during a large import."
+    },
+    {
+      "id": "L011",
+      "speaker": "Amina",
+      "text": "Please review the security checklist before Thursday."
+    },
+    {
+      "id": "L012",
+      "speaker": "Leila",
+      "text": "We decided to keep manual review for every AI-suggested task."
+    }
+  ],
+  "warnings": [
+    "Review all AI suggestions. Output text is always exact source evidence; classification can be wrong.",
+    "Raw classifier scores are not calibrated probabilities."
+  ]
+}
