@@ -1,0 +1,21 @@
+{
+  "automated_test_methods_passed": 32,
+  "new_summary_tests": 10,
+  "known_regression_cases": 25,
+  "sample_counts": {
+    "actions": 7,
+    "decisions": 4,
+    "risks": 5,
+    "questions": 0
+  },
+  "summary_formats": [
+    "executive",
+    "detailed",
+    "quick"
+  ],
+  "summary_method": "evidence-linked-template-synthesis",
+  "javascript_syntax": "passed",
+  "browser_smoke": "blocked by administrator policy at local URL",
+  "live_groq": "not tested; mocked narrative response passed",
+  "deployment": "not verified"
+}

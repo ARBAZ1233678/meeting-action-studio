@@ -17,7 +17,7 @@ class Handler(BaseHTTPRequestHandler):
         path=urlparse(self.path).path
         if path in ASSETS:
             name,mime=ASSETS[path];self.send(200,(ROOT/"static"/name).read_bytes(),mime)
-        elif path=="/api/health": self.j(200,{"status":"ok","local_ml":True,"groq_configured":bool(os.getenv("GROQ_API_KEY")) and os.getenv("PUBLIC_DEMO")!="1","schema_version":"1.0"})
+        elif path=="/api/health": self.j(200,{"status":"ok","local_ml":True,"groq_configured":bool(os.getenv("GROQ_API_KEY")) and os.getenv("PUBLIC_DEMO")!="1","schema_version":"1.1"})
         elif path=="/api/example":self.j(200,{"transcript":(ROOT/"examples/transcript.txt").read_text()})
         else:self.j(404,{"error":"Not found"})
     def do_POST(self):

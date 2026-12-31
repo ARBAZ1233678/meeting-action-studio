@@ -12,6 +12,13 @@ with sync_playwright() as p:
     page.get_by_role("button",name="Analyze transcript").click()
     page.wait_for_selector("#results:not([hidden])")
     assert "Actions (5)" in page.locator("#tab-actions").inner_text()
+    assert page.locator("#summaryPanel").is_visible()
+    page.get_by_role("button",name="Detailed",exact=True).click()
+    assert page.locator("#summaryBlocks").inner_text()
+    page.get_by_role("button",name="Quick takeaways",exact=True).click()
+    with page.expect_download() as di:page.get_by_role("button",name="Download draft .txt").click()
+    assert "UNREVIEWED DRAFT" in Path(di.value.path()).read_text(encoding="utf-8")
+    page.get_by_role("button",name="Executive",exact=True).click()
     page.get_by_role("tab",name="Actions (5)").click()
     first=page.locator(".finding").first
     assert first.get_by_role("textbox",name="Owner for L004").input_value()=="Amina"

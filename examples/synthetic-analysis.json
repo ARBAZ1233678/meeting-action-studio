@@ -148,7 +148,142 @@
   ],
   "engine": "local-ml",
   "engine_label": "Local ML · TF-IDF + logistic regression",
-  "schema_version": "1.0",
+  "summary_views": {
+    "method": "evidence-linked-template-synthesis",
+    "review_status": "draft",
+    "executive": [
+      {
+        "title": "Discussion & progress",
+        "text": "The meeting focused on the weekly retail operations review across Gulf branches. Leila reported: “The service currently exports CSV records from each branch.”",
+        "source_ids": [
+          "L001",
+          "L009"
+        ]
+      },
+      {
+        "title": "Decisions",
+        "text": "The transcript records decisions to use a read-only integration for the Riyadh and Jeddah branch pilot; keep manual review for every AI-suggested task.",
+        "source_ids": [
+          "L002",
+          "L012"
+        ]
+      },
+      {
+        "title": "Risks & dependencies",
+        "text": "The analysis flagged 2 risks or issues. Omar reported: “The vendor API is unavailable until the access token arrives.” Omar reported: “We might exceed the API rate limit during a large import.”",
+        "source_ids": [
+          "L003",
+          "L010"
+        ]
+      },
+      {
+        "title": "Next steps",
+        "text": "The analysis identified 5 action candidates; 3 have an extracted owner and 4 have an extracted deadline. Named owners: Amina, Omar, Leila. Amina will send a revised implementation plan by Friday. Leila reported: “Omar will prepare the staging environment by Monday.” Omar reported: “We need to confirm the ERP approval export schema with the client.” See Detailed or Actions for the remaining tasks.",
+        "source_ids": [
+          "L004",
+          "L005",
+          "L006",
+          "L007",
+          "L011"
+        ]
+      },
+      {
+        "title": "Open questions",
+        "text": "1 open question candidate. Amina reported: “Who is responsible for the existing approval workflow?”",
+        "source_ids": [
+          "L008"
+        ]
+      }
+    ],
+    "detailed": [
+      {
+        "title": "Discussion & progress",
+        "text": "The meeting focused on the weekly retail operations review across Gulf branches. Leila reported: “The service currently exports CSV records from each branch.”",
+        "source_ids": [
+          "L001",
+          "L009"
+        ]
+      },
+      {
+        "title": "Decisions",
+        "text": "Amina reported: “We agreed to use a read-only integration for the Riyadh and Jeddah branch pilot.” Leila reported: “We decided to keep manual review for every AI-suggested task.”",
+        "source_ids": [
+          "L002",
+          "L012"
+        ]
+      },
+      {
+        "title": "Risks & dependencies",
+        "text": "Omar reported: “The vendor API is unavailable until the access token arrives.” Omar reported: “We might exceed the API rate limit during a large import.”",
+        "source_ids": [
+          "L003",
+          "L010"
+        ]
+      },
+      {
+        "title": "Next steps",
+        "text": "Amina will send a revised implementation plan by Friday. Leila reported: “Omar will prepare the staging environment by Monday.” Omar reported: “We need to confirm the ERP approval export schema with the client.” Leila will test the export on 2027-01-05. Amina reported: “Please review the security checklist before Thursday.”",
+        "source_ids": [
+          "L004",
+          "L005",
+          "L006",
+          "L007",
+          "L011"
+        ]
+      },
+      {
+        "title": "Open questions",
+        "text": "Amina reported: “Who is responsible for the existing approval workflow?”",
+        "source_ids": [
+          "L008"
+        ]
+      }
+    ],
+    "quick": [
+      {
+        "title": "Meeting context",
+        "text": "The meeting focused on the weekly retail operations review across Gulf branches.",
+        "source_ids": [
+          "L001"
+        ]
+      },
+      {
+        "title": "Decisions",
+        "text": "2 decision candidates. Amina reported: “We agreed to use a read-only integration for the Riyadh and Jeddah branch pilot.”",
+        "source_ids": [
+          "L002",
+          "L012"
+        ]
+      },
+      {
+        "title": "Risks & dependencies",
+        "text": "2 risk candidates. Omar reported: “The vendor API is unavailable until the access token arrives.”",
+        "source_ids": [
+          "L003",
+          "L010"
+        ]
+      },
+      {
+        "title": "Next steps",
+        "text": "5 action candidates; 4 with deadline phrases. Amina will send a revised implementation plan by Friday.",
+        "source_ids": [
+          "L004",
+          "L005",
+          "L006",
+          "L007",
+          "L011"
+        ]
+      },
+      {
+        "title": "Open questions",
+        "text": "1 question candidate. Amina reported: “Who is responsible for the existing approval workflow?”",
+        "source_ids": [
+          "L008"
+        ]
+      }
+    ]
+  },
+  "schema_version": "1.1",
   "transcript_lines": 12,
   "source": [
     {
@@ -213,7 +348,7 @@
     }
   ],
   "warnings": [
-    "Review all AI suggestions. Output text is always exact source evidence; classification can be wrong.",
+    "Review all AI suggestions. Review records contain exact source evidence; narrative summary drafts use evidence-linked templates and can reflect classification errors.",
     "Rule-based findings carry a rule label; ML scores are not calibrated probabilities. Relative deadlines are preserved, not converted into dates."
   ]
 }

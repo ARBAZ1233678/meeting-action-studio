@@ -16,27 +16,37 @@ test_owner_deadline (test_studio.EngineTests.test_owner_deadline) ... ok
 test_remote_exact_validation (test_studio.EngineTests.test_remote_exact_validation) ... ok
 test_remote_mock_transport (test_studio.EngineTests.test_remote_mock_transport) ... ok
 test_unknown_attribution (test_studio.EngineTests.test_unknown_attribution) ... ok
-test_entry_point_and_static (test_studio.HTTPTests.test_entry_point_and_static) ... 127.0.0.1 - - [30/Dec/2026 18:24:32] "GET / HTTP/1.1" 200 -
-127.0.0.1 - - [30/Dec/2026 18:24:32] "GET /app.js HTTP/1.1" 200 -
-127.0.0.1 - - [30/Dec/2026 18:24:32] "GET /styles.css HTTP/1.1" 200 -
-127.0.0.1 - - [30/Dec/2026 18:24:32] "GET /api/example HTTP/1.1" 200 -
-127.0.0.1 - - [30/Dec/2026 18:24:32] "GET /api/health HTTP/1.1" 200 -
-127.0.0.1 - - [30/Dec/2026 18:24:32] "GET /../server.py HTTP/1.1" 404 -
+test_entry_point_and_static (test_studio.HTTPTests.test_entry_point_and_static) ... 127.0.0.1 - - [31/Dec/2026 16:18:21] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 16:18:21] "GET /app.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 16:18:21] "GET /styles.css HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 16:18:21] "GET /api/example HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 16:18:21] "GET /api/health HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 16:18:21] "GET /../server.py HTTP/1.1" 404 -
 ok
-test_public_demo_disables_groq (test_studio.HTTPTests.test_public_demo_disables_groq) ... 127.0.0.1 - - [30/Dec/2026 18:24:32] "GET /api/health HTTP/1.1" 200 -
-127.0.0.1 - - [30/Dec/2026 18:24:32] "POST /api/analyze HTTP/1.1" 403 -
+test_public_demo_disables_groq (test_studio.HTTPTests.test_public_demo_disables_groq) ... 127.0.0.1 - - [31/Dec/2026 16:18:21] "GET /api/health HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 16:18:21] "POST /api/analyze HTTP/1.1" 403 -
 ok
-test_real_analysis_http (test_studio.HTTPTests.test_real_analysis_http) ... 127.0.0.1 - - [30/Dec/2026 18:24:32] "POST /api/analyze HTTP/1.1" 200 -
+test_real_analysis_http (test_studio.HTTPTests.test_real_analysis_http) ... 127.0.0.1 - - [31/Dec/2026 16:18:21] "POST /api/analyze HTTP/1.1" 200 -
 ok
-test_validation_http (test_studio.HTTPTests.test_validation_http) ... 127.0.0.1 - - [30/Dec/2026 18:24:32] "POST /api/analyze HTTP/1.1" 400 -
-127.0.0.1 - - [30/Dec/2026 18:24:32] "POST /api/analyze HTTP/1.1" 400 -
-127.0.0.1 - - [30/Dec/2026 18:24:32] "POST /api/analyze HTTP/1.1" 400 -
-127.0.0.1 - - [30/Dec/2026 18:24:32] "POST /api/analyze HTTP/1.1" 403 -
-127.0.0.1 - - [30/Dec/2026 18:24:32] "POST /api/analyze HTTP/1.1" 413 -
-127.0.0.1 - - [30/Dec/2026 18:24:32] "POST /api/analyze HTTP/1.1" 415 -
+test_validation_http (test_studio.HTTPTests.test_validation_http) ... 127.0.0.1 - - [31/Dec/2026 16:18:21] "POST /api/analyze HTTP/1.1" 400 -
+127.0.0.1 - - [31/Dec/2026 16:18:21] "POST /api/analyze HTTP/1.1" 400 -
+127.0.0.1 - - [31/Dec/2026 16:18:21] "POST /api/analyze HTTP/1.1" 400 -
+127.0.0.1 - - [31/Dec/2026 16:18:21] "POST /api/analyze HTTP/1.1" 403 -
+127.0.0.1 - - [31/Dec/2026 16:18:21] "POST /api/analyze HTTP/1.1" 413 -
+127.0.0.1 - - [31/Dec/2026 16:18:21] "POST /api/analyze HTTP/1.1" 415 -
 ok
+test_all_finding_evidence_in_detailed (test_summaries.SummaryTests.test_all_finding_evidence_in_detailed) ... ok
+test_exec_content (test_summaries.SummaryTests.test_exec_content) ... ok
+test_max_lines (test_summaries.SummaryTests.test_max_lines) ... ok
+test_negation_conditional_and_no_invented_owner (test_summaries.SummaryTests.test_negation_conditional_and_no_invented_owner) ... ok
+test_one_line_no_fabricated_decisions (test_summaries.SummaryTests.test_one_line_no_fabricated_decisions) ... ok
+test_pronouns_preserved (test_summaries.SummaryTests.test_pronouns_preserved) ... ok
+test_remote_narrative_structure_and_fallback (test_summaries.SummaryTests.test_remote_narrative_structure_and_fallback) ... ok
+test_remote_transport_optional_narrative (test_summaries.SummaryTests.test_remote_transport_optional_narrative) ... ok
+test_short_greeting (test_summaries.SummaryTests.test_short_greeting) ... ok
+test_three_styles_and_valid_evidence (test_summaries.SummaryTests.test_three_styles_and_valid_evidence) ... ok
 
 ----------------------------------------------------------------------
-Ran 22 tests in 2.604s
+Ran 32 tests in 1.958s
 
 OK

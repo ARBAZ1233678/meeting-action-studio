@@ -213,7 +213,146 @@
   "questions": [],
   "engine": "local-ml",
   "engine_label": "Local ML · TF-IDF + logistic regression",
-  "schema_version": "1.0",
+  "summary_views": {
+    "method": "evidence-linked-template-synthesis",
+    "review_status": "draft",
+    "executive": [
+      {
+        "title": "Discussion & progress",
+        "text": "The meeting focused on the progress of the AI-powered customer support platform. Sarah reported: “The frontend dashboard is complete, but the customer authentication module still requires testing.” Fatima reported: “The client has requested an automated weekly performance report.”",
+        "source_ids": [
+          "L001",
+          "L002",
+          "L007"
+        ]
+      },
+      {
+        "title": "Decisions",
+        "text": "The transcript records decisions to implement Redis caching to improve API performance; implement request throttling and automatic retries; postpone multilingual support until phase two; schedule the next project review on January 10, 2027.",
+        "source_ids": [
+          "L005",
+          "L010",
+          "L014",
+          "L019"
+        ]
+      },
+      {
+        "title": "Risks & dependencies",
+        "text": "The analysis flagged 5 risks or issues. Omar reported: “The backend APIs are working correctly. However, the response time increases significantly when multiple users access the system simultaneously.” Omar reported: “There is a risk of exceeding the AI provider's API rate limit during peak hours.” Fatima reported: “The production deployment is blocked because we have not received the client's cloud credentials.” Sarah reported: “The current database backup mechanism has not been tested.” Fatima reported: “The client has not yet approved the additional infrastructure budget.”",
+        "source_ids": [
+          "L004",
+          "L009",
+          "L011",
+          "L016",
+          "L018"
+        ]
+      },
+      {
+        "title": "Next steps",
+        "text": "The analysis identified 7 action candidates; 7 have an extracted owner and 7 have an extracted deadline. Named owners: Arbaz, Omar, Sarah, Fatima. Arbaz will complete the authentication testing by January 4, 2027. Omar will integrate Redis caching by January 6, 2027. Sarah will develop the reporting dashboard by January 8, 2027. See Detailed or Actions for the remaining tasks.",
+        "source_ids": [
+          "L003",
+          "L006",
+          "L008",
+          "L012",
+          "L015",
+          "L017",
+          "L020"
+        ]
+      }
+    ],
+    "detailed": [
+      {
+        "title": "Discussion & progress",
+        "text": "The meeting focused on the progress of the AI-powered customer support platform. Sarah reported: “The frontend dashboard is complete, but the customer authentication module still requires testing.” Fatima reported: “The client has requested an automated weekly performance report.” Sarah reported: “We should consider adding multilingual support in the next release.” Arbaz reported: “Our priority is to complete testing, resolve deployment blockers and deliver a stable product.”",
+        "source_ids": [
+          "L001",
+          "L002",
+          "L007",
+          "L013",
+          "L021"
+        ]
+      },
+      {
+        "title": "Decisions",
+        "text": "Arbaz reported: “We have decided to implement Redis caching to improve API performance.” Arbaz reported: “We agreed to implement request throttling and automatic retries.” Arbaz reported: “We have decided to postpone multilingual support until phase two.” Arbaz reported: “We agreed to schedule the next project review on January 10, 2027.”",
+        "source_ids": [
+          "L005",
+          "L010",
+          "L014",
+          "L019"
+        ]
+      },
+      {
+        "title": "Risks & dependencies",
+        "text": "Omar reported: “The backend APIs are working correctly. However, the response time increases significantly when multiple users access the system simultaneously.” Omar reported: “There is a risk of exceeding the AI provider's API rate limit during peak hours.” Fatima reported: “The production deployment is blocked because we have not received the client's cloud credentials.” Sarah reported: “The current database backup mechanism has not been tested.” Fatima reported: “The client has not yet approved the additional infrastructure budget.”",
+        "source_ids": [
+          "L004",
+          "L009",
+          "L011",
+          "L016",
+          "L018"
+        ]
+      },
+      {
+        "title": "Next steps",
+        "text": "Arbaz will complete the authentication testing by January 4, 2027. Omar will integrate Redis caching by January 6, 2027. Sarah will develop the reporting dashboard by January 8, 2027. Fatima will contact the client and obtain the credentials by January 3, 2027. Omar will prepare the API documentation by January 7, 2027. Arbaz will verify the database backup and recovery process by January 9, 2027. Fatima will send the meeting minutes to all stakeholders by December 31, 2026.",
+        "source_ids": [
+          "L003",
+          "L006",
+          "L008",
+          "L012",
+          "L015",
+          "L017",
+          "L020"
+        ]
+      }
+    ],
+    "quick": [
+      {
+        "title": "Meeting context",
+        "text": "The meeting focused on the progress of the AI-powered customer support platform.",
+        "source_ids": [
+          "L001"
+        ]
+      },
+      {
+        "title": "Decisions",
+        "text": "4 decision candidates. Arbaz reported: “We have decided to implement Redis caching to improve API performance.”",
+        "source_ids": [
+          "L005",
+          "L010",
+          "L014",
+          "L019"
+        ]
+      },
+      {
+        "title": "Risks & dependencies",
+        "text": "5 risk candidates. Omar reported: “The backend APIs are working correctly. However, the response time increases significantly when multiple users access the system simultaneously.”",
+        "source_ids": [
+          "L004",
+          "L009",
+          "L011",
+          "L016",
+          "L018"
+        ]
+      },
+      {
+        "title": "Next steps",
+        "text": "7 action candidates; 7 with deadline phrases. Arbaz will complete the authentication testing by January 4, 2027.",
+        "source_ids": [
+          "L003",
+          "L006",
+          "L008",
+          "L012",
+          "L015",
+          "L017",
+          "L020"
+        ]
+      }
+    ]
+  },
+  "schema_version": "1.1",
   "transcript_lines": 21,
   "source": [
     {
@@ -323,7 +462,7 @@
     }
   ],
   "warnings": [
-    "Review all AI suggestions. Output text is always exact source evidence; classification can be wrong.",
+    "Review all AI suggestions. Review records contain exact source evidence; narrative summary drafts use evidence-linked templates and can reflect classification errors.",
     "Rule-based findings carry a rule label; ML scores are not calibrated probabilities. Relative deadlines are preserved, not converted into dates."
   ]
 }

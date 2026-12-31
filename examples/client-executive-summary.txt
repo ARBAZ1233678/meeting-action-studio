@@ -1,0 +1,17 @@
+UNREVIEWED DRAFT — fictional demonstration
+
+Discussion & progress
+The meeting focused on the progress of the AI-powered customer support platform. Sarah reported: “The frontend dashboard is complete, but the customer authentication module still requires testing.” Fatima reported: “The client has requested an automated weekly performance report.”
+Source: L001, L002, L007
+
+Decisions
+The transcript records decisions to implement Redis caching to improve API performance; implement request throttling and automatic retries; postpone multilingual support until phase two; schedule the next project review on January 10, 2027.
+Source: L005, L010, L014, L019
+
+Risks & dependencies
+The analysis flagged 5 risks or issues. Omar reported: “The backend APIs are working correctly. However, the response time increases significantly when multiple users access the system simultaneously.” Omar reported: “There is a risk of exceeding the AI provider's API rate limit during peak hours.” Fatima reported: “The production deployment is blocked because we have not received the client's cloud credentials.” Sarah reported: “The current database backup mechanism has not been tested.” Fatima reported: “The client has not yet approved the additional infrastructure budget.”
+Source: L004, L009, L011, L016, L018
+
+Next steps
+The analysis identified 7 action candidates; 7 have an extracted owner and 7 have an extracted deadline. Named owners: Arbaz, Omar, Sarah, Fatima. Arbaz will complete the authentication testing by January 4, 2027. Omar will integrate Redis caching by January 6, 2027. Sarah will develop the reporting dashboard by January 8, 2027. See Detailed or Actions for the remaining tasks.
+Source: L003, L006, L008, L012, L015, L017, L020
