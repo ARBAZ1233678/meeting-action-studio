@@ -1,3 +1,9 @@
+test_explicit_negative_decision (test_regression.RegressionTests.test_explicit_negative_decision) ... ok
+test_known_edge_cases (test_regression.RegressionTests.test_known_edge_cases) ... ok
+test_new_date_formats (test_regression.RegressionTests.test_new_date_formats) ... ok
+test_remote_rejects_conditional_and_negated (test_regression.RegressionTests.test_remote_rejects_conditional_and_negated) ... ok
+test_rule_scores_not_misrepresented (test_regression.RegressionTests.test_rule_scores_not_misrepresented) ... ok
+test_separate_integration_sample (test_regression.RegressionTests.test_separate_integration_sample) ... ok
 test_consent (test_studio.EngineTests.test_consent) ... ok
 test_disjoint_holdout (test_studio.EngineTests.test_disjoint_holdout) ... ok
 test_exact_evidence_and_pending (test_studio.EngineTests.test_exact_evidence_and_pending) ... ok
@@ -10,24 +16,27 @@ test_owner_deadline (test_studio.EngineTests.test_owner_deadline) ... ok
 test_remote_exact_validation (test_studio.EngineTests.test_remote_exact_validation) ... ok
 test_remote_mock_transport (test_studio.EngineTests.test_remote_mock_transport) ... ok
 test_unknown_attribution (test_studio.EngineTests.test_unknown_attribution) ... ok
-test_entry_point_and_static (test_studio.HTTPTests.test_entry_point_and_static) ... 127.0.0.1 - - [30/Dec/2026 01:05:19] "GET / HTTP/1.1" 200 -
-127.0.0.1 - - [30/Dec/2026 01:05:19] "GET /app.js HTTP/1.1" 200 -
-127.0.0.1 - - [30/Dec/2026 01:05:19] "GET /styles.css HTTP/1.1" 200 -
-127.0.0.1 - - [30/Dec/2026 01:05:19] "GET /api/example HTTP/1.1" 200 -
-127.0.0.1 - - [30/Dec/2026 01:05:19] "GET /api/health HTTP/1.1" 200 -
-127.0.0.1 - - [30/Dec/2026 01:05:19] "GET /../server.py HTTP/1.1" 404 -
+test_entry_point_and_static (test_studio.HTTPTests.test_entry_point_and_static) ... 127.0.0.1 - - [30/Dec/2026 18:24:32] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [30/Dec/2026 18:24:32] "GET /app.js HTTP/1.1" 200 -
+127.0.0.1 - - [30/Dec/2026 18:24:32] "GET /styles.css HTTP/1.1" 200 -
+127.0.0.1 - - [30/Dec/2026 18:24:32] "GET /api/example HTTP/1.1" 200 -
+127.0.0.1 - - [30/Dec/2026 18:24:32] "GET /api/health HTTP/1.1" 200 -
+127.0.0.1 - - [30/Dec/2026 18:24:32] "GET /../server.py HTTP/1.1" 404 -
 ok
-test_real_analysis_http (test_studio.HTTPTests.test_real_analysis_http) ... 127.0.0.1 - - [30/Dec/2026 01:05:19] "POST /api/analyze HTTP/1.1" 200 -
+test_public_demo_disables_groq (test_studio.HTTPTests.test_public_demo_disables_groq) ... 127.0.0.1 - - [30/Dec/2026 18:24:32] "GET /api/health HTTP/1.1" 200 -
+127.0.0.1 - - [30/Dec/2026 18:24:32] "POST /api/analyze HTTP/1.1" 403 -
 ok
-test_validation_http (test_studio.HTTPTests.test_validation_http) ... 127.0.0.1 - - [30/Dec/2026 01:05:19] "POST /api/analyze HTTP/1.1" 400 -
-127.0.0.1 - - [30/Dec/2026 01:05:19] "POST /api/analyze HTTP/1.1" 400 -
-127.0.0.1 - - [30/Dec/2026 01:05:19] "POST /api/analyze HTTP/1.1" 400 -
-127.0.0.1 - - [30/Dec/2026 01:05:19] "POST /api/analyze HTTP/1.1" 403 -
-127.0.0.1 - - [30/Dec/2026 01:05:19] "POST /api/analyze HTTP/1.1" 413 -
-127.0.0.1 - - [30/Dec/2026 01:05:19] "POST /api/analyze HTTP/1.1" 415 -
+test_real_analysis_http (test_studio.HTTPTests.test_real_analysis_http) ... 127.0.0.1 - - [30/Dec/2026 18:24:32] "POST /api/analyze HTTP/1.1" 200 -
+ok
+test_validation_http (test_studio.HTTPTests.test_validation_http) ... 127.0.0.1 - - [30/Dec/2026 18:24:32] "POST /api/analyze HTTP/1.1" 400 -
+127.0.0.1 - - [30/Dec/2026 18:24:32] "POST /api/analyze HTTP/1.1" 400 -
+127.0.0.1 - - [30/Dec/2026 18:24:32] "POST /api/analyze HTTP/1.1" 400 -
+127.0.0.1 - - [30/Dec/2026 18:24:32] "POST /api/analyze HTTP/1.1" 403 -
+127.0.0.1 - - [30/Dec/2026 18:24:32] "POST /api/analyze HTTP/1.1" 413 -
+127.0.0.1 - - [30/Dec/2026 18:24:32] "POST /api/analyze HTTP/1.1" 415 -
 ok
 
 ----------------------------------------------------------------------
-Ran 15 tests in 9.305s
+Ran 22 tests in 2.604s
 
 OK

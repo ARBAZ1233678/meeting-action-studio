@@ -1,0 +1,329 @@
+{
+  "summary": [
+    {
+      "text": "We have decided to implement Redis caching to improve API performance.",
+      "source_id": "L005",
+      "quote": "We have decided to implement Redis caching to improve API performance.",
+      "speaker": "Arbaz",
+      "owner": null,
+      "deadline": null,
+      "status": "pending"
+    },
+    {
+      "text": "The production deployment is blocked because we have not received the client's cloud credentials.",
+      "source_id": "L011",
+      "quote": "The production deployment is blocked because we have not received the client's cloud credentials.",
+      "speaker": "Fatima",
+      "owner": null,
+      "deadline": null,
+      "status": "pending"
+    },
+    {
+      "text": "We agreed to schedule the next project review on January 10, 2027.",
+      "source_id": "L019",
+      "quote": "We agreed to schedule the next project review on January 10, 2027.",
+      "speaker": "Arbaz",
+      "owner": null,
+      "deadline": null,
+      "status": "pending"
+    }
+  ],
+  "actions": [
+    {
+      "text": "I will complete the authentication testing by January 4, 2027.",
+      "source_id": "L003",
+      "quote": "I will complete the authentication testing by January 4, 2027.",
+      "speaker": "Arbaz",
+      "owner": "Arbaz",
+      "deadline": "January 4, 2027",
+      "status": "pending",
+      "classification_method": "rule",
+      "rule_reason": "explicit-task"
+    },
+    {
+      "text": "I will integrate Redis caching by January 6, 2027.",
+      "source_id": "L006",
+      "quote": "I will integrate Redis caching by January 6, 2027.",
+      "speaker": "Omar",
+      "owner": "Omar",
+      "deadline": "January 6, 2027",
+      "status": "pending",
+      "classification_method": "rule",
+      "rule_reason": "explicit-task"
+    },
+    {
+      "text": "I will develop the reporting dashboard by January 8, 2027.",
+      "source_id": "L008",
+      "quote": "I will develop the reporting dashboard by January 8, 2027.",
+      "speaker": "Sarah",
+      "owner": "Sarah",
+      "deadline": "January 8, 2027",
+      "status": "pending",
+      "classification_method": "rule",
+      "rule_reason": "explicit-task"
+    },
+    {
+      "text": "I will contact the client and obtain the credentials by January 3, 2027.",
+      "source_id": "L012",
+      "quote": "I will contact the client and obtain the credentials by January 3, 2027.",
+      "speaker": "Fatima",
+      "owner": "Fatima",
+      "deadline": "January 3, 2027",
+      "status": "pending",
+      "classification_method": "rule",
+      "rule_reason": "explicit-task"
+    },
+    {
+      "text": "I will prepare the API documentation by January 7, 2027.",
+      "source_id": "L015",
+      "quote": "I will prepare the API documentation by January 7, 2027.",
+      "speaker": "Omar",
+      "owner": "Omar",
+      "deadline": "January 7, 2027",
+      "status": "pending",
+      "classification_method": "rule",
+      "rule_reason": "explicit-task"
+    },
+    {
+      "text": "I will verify the database backup and recovery process by January 9, 2027.",
+      "source_id": "L017",
+      "quote": "I will verify the database backup and recovery process by January 9, 2027.",
+      "speaker": "Arbaz",
+      "owner": "Arbaz",
+      "deadline": "January 9, 2027",
+      "status": "pending",
+      "classification_method": "rule",
+      "rule_reason": "explicit-task"
+    },
+    {
+      "text": "I will send the meeting minutes to all stakeholders by December 31, 2026.",
+      "source_id": "L020",
+      "quote": "I will send the meeting minutes to all stakeholders by December 31, 2026.",
+      "speaker": "Fatima",
+      "owner": "Fatima",
+      "deadline": "December 31, 2026",
+      "status": "pending",
+      "classification_method": "rule",
+      "rule_reason": "explicit-task"
+    }
+  ],
+  "decisions": [
+    {
+      "text": "We have decided to implement Redis caching to improve API performance.",
+      "source_id": "L005",
+      "quote": "We have decided to implement Redis caching to improve API performance.",
+      "speaker": "Arbaz",
+      "owner": null,
+      "deadline": null,
+      "status": "pending",
+      "classification_method": "rule",
+      "rule_reason": "explicit-decision"
+    },
+    {
+      "text": "We agreed to implement request throttling and automatic retries.",
+      "source_id": "L010",
+      "quote": "We agreed to implement request throttling and automatic retries.",
+      "speaker": "Arbaz",
+      "owner": null,
+      "deadline": null,
+      "status": "pending",
+      "classification_method": "rule",
+      "rule_reason": "explicit-decision"
+    },
+    {
+      "text": "We have decided to postpone multilingual support until phase two.",
+      "source_id": "L014",
+      "quote": "We have decided to postpone multilingual support until phase two.",
+      "speaker": "Arbaz",
+      "owner": null,
+      "deadline": null,
+      "status": "pending",
+      "classification_method": "rule",
+      "rule_reason": "explicit-decision"
+    },
+    {
+      "text": "We agreed to schedule the next project review on January 10, 2027.",
+      "source_id": "L019",
+      "quote": "We agreed to schedule the next project review on January 10, 2027.",
+      "speaker": "Arbaz",
+      "owner": null,
+      "deadline": null,
+      "status": "pending",
+      "classification_method": "rule",
+      "rule_reason": "explicit-decision"
+    }
+  ],
+  "risks": [
+    {
+      "text": "The backend APIs are working correctly. However, the response time increases significantly when multiple users access the system simultaneously.",
+      "source_id": "L004",
+      "quote": "The backend APIs are working correctly. However, the response time increases significantly when multiple users access the system simultaneously.",
+      "speaker": "Omar",
+      "owner": null,
+      "deadline": null,
+      "status": "pending",
+      "classification_method": "rule",
+      "rule_reason": "explicit-risk"
+    },
+    {
+      "text": "There is a risk of exceeding the AI provider's API rate limit during peak hours.",
+      "source_id": "L009",
+      "quote": "There is a risk of exceeding the AI provider's API rate limit during peak hours.",
+      "speaker": "Omar",
+      "owner": null,
+      "deadline": null,
+      "status": "pending",
+      "classification_method": "rule",
+      "rule_reason": "explicit-risk"
+    },
+    {
+      "text": "The production deployment is blocked because we have not received the client's cloud credentials.",
+      "source_id": "L011",
+      "quote": "The production deployment is blocked because we have not received the client's cloud credentials.",
+      "speaker": "Fatima",
+      "owner": null,
+      "deadline": null,
+      "status": "pending",
+      "classification_method": "rule",
+      "rule_reason": "explicit-risk"
+    },
+    {
+      "text": "The current database backup mechanism has not been tested.",
+      "source_id": "L016",
+      "quote": "The current database backup mechanism has not been tested.",
+      "speaker": "Sarah",
+      "owner": null,
+      "deadline": null,
+      "status": "pending",
+      "classification_method": "rule",
+      "rule_reason": "explicit-risk"
+    },
+    {
+      "text": "The client has not yet approved the additional infrastructure budget.",
+      "source_id": "L018",
+      "quote": "The client has not yet approved the additional infrastructure budget.",
+      "speaker": "Fatima",
+      "owner": null,
+      "deadline": null,
+      "status": "pending",
+      "classification_method": "rule",
+      "rule_reason": "explicit-risk"
+    }
+  ],
+  "questions": [],
+  "engine": "local-ml",
+  "engine_label": "Local ML · TF-IDF + logistic regression",
+  "schema_version": "1.0",
+  "transcript_lines": 21,
+  "source": [
+    {
+      "id": "L001",
+      "speaker": "Arbaz",
+      "text": "Good morning everyone. Today's meeting is about the progress of our AI-powered customer support platform."
+    },
+    {
+      "id": "L002",
+      "speaker": "Sarah",
+      "text": "The frontend dashboard is complete, but the customer authentication module still requires testing."
+    },
+    {
+      "id": "L003",
+      "speaker": "Arbaz",
+      "text": "I will complete the authentication testing by January 4, 2027."
+    },
+    {
+      "id": "L004",
+      "speaker": "Omar",
+      "text": "The backend APIs are working correctly. However, the response time increases significantly when multiple users access the system simultaneously."
+    },
+    {
+      "id": "L005",
+      "speaker": "Arbaz",
+      "text": "We have decided to implement Redis caching to improve API performance."
+    },
+    {
+      "id": "L006",
+      "speaker": "Omar",
+      "text": "I will integrate Redis caching by January 6, 2027."
+    },
+    {
+      "id": "L007",
+      "speaker": "Fatima",
+      "text": "The client has requested an automated weekly performance report."
+    },
+    {
+      "id": "L008",
+      "speaker": "Sarah",
+      "text": "I will develop the reporting dashboard by January 8, 2027."
+    },
+    {
+      "id": "L009",
+      "speaker": "Omar",
+      "text": "There is a risk of exceeding the AI provider's API rate limit during peak hours."
+    },
+    {
+      "id": "L010",
+      "speaker": "Arbaz",
+      "text": "We agreed to implement request throttling and automatic retries."
+    },
+    {
+      "id": "L011",
+      "speaker": "Fatima",
+      "text": "The production deployment is blocked because we have not received the client's cloud credentials."
+    },
+    {
+      "id": "L012",
+      "speaker": "Fatima",
+      "text": "I will contact the client and obtain the credentials by January 3, 2027."
+    },
+    {
+      "id": "L013",
+      "speaker": "Sarah",
+      "text": "We should consider adding multilingual support in the next release."
+    },
+    {
+      "id": "L014",
+      "speaker": "Arbaz",
+      "text": "We have decided to postpone multilingual support until phase two."
+    },
+    {
+      "id": "L015",
+      "speaker": "Omar",
+      "text": "I will prepare the API documentation by January 7, 2027."
+    },
+    {
+      "id": "L016",
+      "speaker": "Sarah",
+      "text": "The current database backup mechanism has not been tested."
+    },
+    {
+      "id": "L017",
+      "speaker": "Arbaz",
+      "text": "I will verify the database backup and recovery process by January 9, 2027."
+    },
+    {
+      "id": "L018",
+      "speaker": "Fatima",
+      "text": "The client has not yet approved the additional infrastructure budget."
+    },
+    {
+      "id": "L019",
+      "speaker": "Arbaz",
+      "text": "We agreed to schedule the next project review on January 10, 2027."
+    },
+    {
+      "id": "L020",
+      "speaker": "Fatima",
+      "text": "I will send the meeting minutes to all stakeholders by December 31, 2026."
+    },
+    {
+      "id": "L021",
+      "speaker": "Arbaz",
+      "text": "Thank you everyone. Our priority is to complete testing, resolve deployment blockers and deliver a stable product."
+    }
+  ],
+  "warnings": [
+    "Review all AI suggestions. Output text is always exact source evidence; classification can be wrong.",
+    "Rule-based findings carry a rule label; ML scores are not calibrated probabilities. Relative deadlines are preserved, not converted into dates."
+  ]
+}

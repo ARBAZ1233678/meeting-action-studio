@@ -68,6 +68,10 @@ class HTTPTests(unittest.TestCase):
         self.assertEqual(self.request("/../server.py")[0],404)
     def test_real_analysis_http(self):
         code,_,body=self.request("/api/analyze",{"transcript":SAMPLE});self.assertEqual(code,200);self.assertEqual(len(json.loads(body)["actions"]),5)
+    def test_public_demo_disables_groq(self):
+        with patch.dict(os.environ,{"PUBLIC_DEMO":"1","GROQ_API_KEY":"dummy"}):
+            self.assertFalse(json.loads(self.request("/api/health")[2])["groq_configured"])
+            self.assertEqual(self.request("/api/analyze",{"transcript":"Hi","mode":"groq","consent":True})[0],403)
     def test_validation_http(self):
         for body in ({"transcript":""},b"bad JSON",{"transcript":"x","mode":"groq"}):self.assertEqual(self.request("/api/analyze",body)[0],400)
         self.assertEqual(self.request("/api/analyze",{"transcript":"x"},{"Origin":"https://untrusted.invalid"})[0],403)

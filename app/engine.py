@@ -17,10 +17,24 @@ class Turn:
     speaker:str|None
     text:str
 SELF=re.compile(r"^\s*(?:I(?:'ll|’ll| will| am going to| can take| can own)|I shall)\b",re.I)
-ASSIGN=re.compile(r"^([A-Z][\w.-]*(?:\s+[A-Z][\w.-]*){0,2})\s+(?:will|should|must|can|is responsible for|has agreed to|promised to)\s+")
-ADDR=re.compile(r"^([A-Z][\w.-]*(?:\s+[A-Z][\w.-]*){0,2}),\s*(?:please|can you|could you)\b")
-NOT_NAMES={"We","I","You","The","It","Everyone","Someone","Team","Our","They"}
-DEADLINE=re.compile(r"\b(?:by|before|on|until)\s+((?:this |next )?(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday|week|month|tomorrow|today|EOD|end of day|end of (?:the )?week|\d{4}-\d{2}-\d{2}|\d{1,2}\s+(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:tember)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)(?:\s+\d{4})?))\b",re.I)
+NAME=r"[A-Z][\w.-]*(?:\s+[A-Z][\w.-]*){0,2}"
+ASSIGN=re.compile(r"^("+NAME+r")\s+(?:will|should|must|can|is responsible for|has agreed to|promised to)\s+")
+ADDR=re.compile(r"^("+NAME+r"),\s*(?:please|can you|could you|would you|will you)\b")
+TAIL_ADDR=re.compile(r",\s*("+NAME+r")\s*[?.!]?$" )
+REQUEST=re.compile(r"^(?:(?:"+NAME+r"),\s*)?(?:please|can you|could you|would you|will you)\s+(?!note\b|tell me (?:why|whether|if)\b)(?:send|share|prepare|check|review|update|fix|create|open|write|test|investigate|collect|confirm|schedule|take|complete|submit|contact|verify|arrange|provide|ask|remove|assign|look into)\b",re.I)
+NOT_NAMES={"we","i","you","the","it","everyone","someone","team","our","they","he","she","this","that","please","all","anyone","nobody"}
+MONTH=r"(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:t(?:ember)?)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)"
+DAY=r"(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)"
+CLOCK=r"(?:[01]?\d|2[0-3])(?::[0-5]\d)?\s*(?:a\.?m\.?|p\.?m\.?)|(?:[01]\d|2[0-3]):[0-5]\d"
+DATE=r"(?:\d{4}-\d{2}-\d{2}|\d{1,2}\s+"+MONTH+r"(?:\s+\d{4})?|"+MONTH+r"\s+\d{1,2}(?:,?\s+\d{4})?)"
+WHEN=r"(?:"+DATE+r"|(?:this|next)\s+(?:"+DAY+r"|week|month)|"+DAY+r"|tomorrow|today|EOD|end of (?:the )?(?:day|week|month)|noon|midnight|"+CLOCK+r")"
+DEADLINE=re.compile(r"\b(?:by|before|on|until|due(?:\s+on)?|at)\s+("+WHEN+r"(?:\s+(?:at\s+)?(?:"+CLOCK+r"))?)(?=\W|$)",re.I)
+BARE_DEADLINE=re.compile(r"\b((?:this|next)\s+(?:"+DAY+r"|week|month)|tomorrow|today|EOD|this afternoon|this evening)\s*[.!?]?$",re.I)
+TIMESTAMP=re.compile(r"^\s*(?:\[\d{1,2}:\d{2}(?::\d{2})?\]|\d{1,2}:\d{2}(?::\d{2})?\s*[-–])\s*")
+CONDITIONAL=re.compile(r"^(?:if|unless|provided (?:that)?|assuming|once)\b",re.I)
+NEGATED=re.compile(r"\b(?:will not|won['’]t|shall not|should not|must not|do(?:es)? not need to|don['’]t need to|doesn['’]t need to|no need to|not going to|not required to|need not|needn['’]t|not responsible for)\b",re.I)
+RISK=re.compile(r"\b(?:waiting for (?:approval|access|credentials|confirmation|the client)|awaiting (?:approval|access|credentials|confirmation)|blocked(?:\s+by|\s+until|\s+because)?|risk of|not yet (?:approved|received|tested)|has not been tested|have not received|has not yet approved|unavailable until|response time increases)\b",re.I)
+DECISION=re.compile(r"^(?:Decision:|we(?:['’]ve| have)?\s+(?:decided|agreed|chose|selected|approved)\b)",re.I)
 @functools.lru_cache(maxsize=1)
 def model():
     rows=[(t,k) for k,lines in TRAIN.items() for t in lines]
@@ -33,27 +47,48 @@ def parse_transcript(raw):
     if len(lines)>MAX_LINES: raise InputError("Maximum transcript length is 300 nonempty lines.")
     result=[]
     for i,line in lines:
-        m=re.match(r"^([\w .'-]{1,45}):\s*(.+)$",line)
-        speaker,t=(m.group(1).strip(),m.group(2).strip()) if m and m.group(1).lower() not in {"decision","action","note","risk","question","http","https"} else (None,line)
+        clean=TIMESTAMP.sub("",line)
+        m=re.match(r"^([\w .'’\-]{1,45}):\s*(.+)$",clean)
+        speaker,t=(m.group(1).strip(),m.group(2).strip()) if m and m.group(1).lower() not in {"decision","action","note","risk","question","http","https"} else (None,clean)
         result.append(Turn(f"L{i:03d}",speaker,t))
     return result
+def valid_owner(value):
+    return value if value and value.split()[0].lower() not in NOT_NAMES else None
+
 def attribution(t):
     a=ASSIGN.match(t.text) or ADDR.match(t.text)
-    owner=a.group(1) if a and a.group(1).split()[0] not in NOT_NAMES else t.speaker if t.speaker and SELF.match(t.text) else None
-    d=DEADLINE.search(t.text)
-    return owner,d.group(1) if d else None
+    tail=TAIL_ADDR.search(t.text) if REQUEST.match(t.text) else None
+    owner=t.speaker if SELF.match(t.text) else valid_owner(a.group(1)) if a else valid_owner(tail.group(1)) if tail else None
+    d=DEADLINE.search(t.text) or BARE_DEADLINE.search(t.text)
+    return owner,d.group(1).strip().rstrip(".") if d else None
+
 def entry(t,owner=None,deadline=None):
     return {"text":t.text,"source_id":t.id,"quote":t.text,"speaker":t.speaker,"owner":owner,"deadline":deadline,"status":"pending"}
+
+def rule_label(t):
+    text=t.text.strip()
+    # Do not turn a hypothetical into a confirmed commitment or decision.
+    if CONDITIONAL.match(text): return "context", "conditional"
+    if re.match(r"^(?:we|i|you|they)\s+(?:should|could|might|may)\s+(?:consider|explore|discuss|think about)\b",text,re.I): return "context", "tentative-suggestion"
+    if re.search(r"\b(?:no longer blocked|not blocked|no risk of)\b",text,re.I): return "context", "resolved-risk"
+    if REQUEST.match(text) and NEGATED.search(text): return "context", "negated-request"
+    if text.endswith("?") and not REQUEST.match(text) and not ADDR.match(text): return "question", "question"
+    if DECISION.match(text): return "decision", "explicit-decision"
+    if NEGATED.search(text) and (SELF.match(text) or ASSIGN.match(text) or re.match(r"^(?:we|i|you|they)\b",text,re.I)): return "context", "negated-commitment"
+    if RISK.search(text) and not re.search(r"\b(?:no longer blocked|not blocked|no risk of)\b",text,re.I): return "risk", "explicit-risk"
+    if SELF.match(text) or ASSIGN.match(text) or ADDR.match(text) or REQUEST.match(text) or re.match(r"^(?:please|the next step is to|we need to|let's)\b",text,re.I):
+        if not re.match(r"^(?:please note|let's discuss|let's see)\b",text,re.I): return "action", "explicit-task"
+    return None,None
+
 def predictions(turns):
     m=model(); classes=m.named_steps["classifier"].classes_; output=[]
     for t,probs in zip(turns,m.predict_proba([t.text for t in turns])):
         i=int(probs.argmax()); label=str(classes[i]); score=float(probs[i])
-        if t.text.rstrip().endswith("?") and not re.match(r"^(?:[\w .'-]+,\s*)?(?:please|can you|could you|will you)\s+(?:send|share|prepare|check|review|update|fix|create|open|write|test|investigate|collect|confirm|schedule)\b",t.text,re.I): label="question"
-        elif re.match(r"^(?:Decision:|we(?:'ve| have)?\s+(?:decided|agreed|chose|selected|approved))\b",t.text,re.I): label="decision"
-        elif SELF.match(t.text) or ASSIGN.match(t.text) or ADDR.match(t.text) or re.match(r"^(?:please|the next step is to|we need to|let's)\b",t.text,re.I):
-            if not re.match(r"^(?:please note|let's discuss|let's see)\b",t.text,re.I): label="action"
+        rule,reason=rule_label(t)
+        if rule is not None: label=rule
         elif score<.34: label="context"
-        output.append((label,round(score,3)))
+        # A rule decision is not an ML probability. Keep raw model score separate.
+        output.append((label,round(float(probs[list(classes).index(label)]),3)))
     return output
 def extractive(turns,preds):
     try: sims=cosine_similarity(TfidfVectorizer(stop_words="english",ngram_range=(1,2),sublinear_tf=True).fit_transform([t.text for t in turns]))
@@ -71,7 +106,11 @@ def local_analysis(turns):
         sec={"action":"actions","decision":"decisions","risk":"risks","question":"questions"}.get(kind)
         if sec:
             owner,deadline=attribution(t) if kind=="action" else (None,None)
-            row=entry(t,owner,deadline);row["model_score"]=score;result[sec].append(row)
+            row=entry(t,owner,deadline); rule,reason=rule_label(t)
+            row["classification_method"]="rule" if rule else "ml"
+            if rule: row["rule_reason"]=reason
+            else: row["model_score"]=score
+            result[sec].append(row)
     return result
 def groq_request(turns):
     key=os.getenv("GROQ_API_KEY")
@@ -96,6 +135,9 @@ def validate_llm(raw,turns):
             t=byid.get(r["source_id"])
             if not t or r["quote"]!=t.text or t.id in seen or not r["text"].strip() or len(r["text"])>1000:
                 result["discarded_entries"]+=1;continue
+            rule,reason=rule_label(t)
+            if sec in {"actions","decisions"} and reason in {"conditional","negated-request","negated-commitment","tentative-suggestion"}:
+                result["discarded_entries"]+=1;continue
             owner,deadline=attribution(t) if sec=="actions" else (None,None)
             result[sec].append(entry(t,owner,deadline));seen.add(t.id)
     if not result["summary"]: raise ProviderError("Provider returned no verifiable summary evidence.")
@@ -107,7 +149,7 @@ def analyze(raw,mode="local",consent=False):
         if consent is not True: raise InputError("Explicit consent is required to transmit a transcript to Groq.")
         result=validate_llm(groq_request(turns),turns)
     else: raise InputError("Unrecognized analysis mode.")
-    result.update(schema_version="1.0",transcript_lines=len(turns),source=[asdict(t) for t in turns],warnings=["Review all AI suggestions. Output text is always exact source evidence; classification can be wrong.","Raw classifier scores are not calibrated probabilities."] if mode=="local" else ["Transcript sent to Groq with explicit consent; check all categories against original evidence."])
+    result.update(schema_version="1.0",transcript_lines=len(turns),source=[asdict(t) for t in turns],warnings=["Review all AI suggestions. Output text is always exact source evidence; classification can be wrong.","Rule-based findings carry a rule label; ML scores are not calibrated probabilities. Relative deadlines are preserved, not converted into dates."] if mode=="local" else ["Transcript sent to Groq with explicit consent; check all categories against original evidence."])
     return result
 def evaluate():
     from sklearn.metrics import accuracy_score,classification_report,confusion_matrix

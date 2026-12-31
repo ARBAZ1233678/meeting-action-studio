@@ -17,7 +17,7 @@ class Handler(BaseHTTPRequestHandler):
         path=urlparse(self.path).path
         if path in ASSETS:
             name,mime=ASSETS[path];self.send(200,(ROOT/"static"/name).read_bytes(),mime)
-        elif path=="/api/health": self.j(200,{"status":"ok","local_ml":True,"groq_configured":bool(os.getenv("GROQ_API_KEY")),"schema_version":"1.0"})
+        elif path=="/api/health": self.j(200,{"status":"ok","local_ml":True,"groq_configured":bool(os.getenv("GROQ_API_KEY")) and os.getenv("PUBLIC_DEMO")!="1","schema_version":"1.0"})
         elif path=="/api/example":self.j(200,{"transcript":(ROOT/"examples/transcript.txt").read_text()})
         else:self.j(404,{"error":"Not found"})
     def do_POST(self):
@@ -30,6 +30,7 @@ class Handler(BaseHTTPRequestHandler):
             if length<=0 or length>230000:self.j(413,{"error":"Invalid request size."});return
             data=json.loads(self.rfile.read(length))
             if not isinstance(data,dict):raise InputError("Expected JSON object.")
+            if os.getenv("PUBLIC_DEMO")=="1" and data.get("mode")=="groq":self.j(403,{"error":"External AI is disabled on the public demo."});return
             self.j(200,analyze(data.get("transcript"),data.get("mode","local"),data.get("consent",False)))
         except InputError as e:self.j(400,{"error":str(e)})
         except (ValueError,UnicodeDecodeError):self.j(400,{"error":"Invalid request JSON."})

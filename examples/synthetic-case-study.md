@@ -1,24 +1,14 @@
-# Synthetic case study: GCC multi-branch meeting automation
-**New prototype, entirely fictional example. No customer data or measured real client outcome.**
+# Meeting Action Studio | Technical case study
+**Fictional demonstration · AI-assisted proof of concept · December 2026**
 
-## Problem
-A fictional retail operation runs branches in Riyadh and Jeddah. Staff review an ERP integration and discuss approvals, deadlines, operational risks and questions. Without a consistent handoff, commitments may be difficult to find in a long transcript.
+**Problem.** Teams often leave meetings with unstructured notes, unclear ownership and overlooked blockers. This prototype converts meeting transcripts into reviewable business records rather than merely generating a narrative summary.
 
-## Prototype design
-A pasted 12-turn English transcript is processed using a trained TF-IDF and logistic-regression intent classifier plus extractive TF-IDF ranking. Explicit action owners/deadline phrases are extracted, absent details remain null. Every AI-selected record is an exact transcript quotation and source ID. Human review precedes approved JSON or CSV exports.
+**Approach and tools.** Python 3.12, scikit-learn, TF-IDF word/character features, logistic regression, evidence-based rules, extractive TF-IDF similarity ranking, REST/JSON, vanilla JavaScript, HTML/CSS and Docker. A local engine operates without an external AI API. Optional Groq classification requires consent; exact-source validation rejects unsupported evidence. Every suggested item starts pending. Reviewers may correct owners/deadlines, approve or reject, then export approved records as JSON or action CSV.
 
-## Reproducible result
-On the included fictional transcript, the local engine identified:
-- 3 extractive summary lines
-- 5 action candidates, 2 with no explicit owner; no owner is fabricated
-- 2 decisions, including read-only pilot and retained manual review
-- 2 risks: vendor API access and rate limits
-- 1 open question
+**Demonstrated outcome.** On a fictional 21-turn AI customer-support integration meeting, the updated local engine identified seven action candidates with explicit owners/deadline phrases, four decisions and five risks, matching the expected source lines. All 22 automated test methods passed. All 25 development regression examples passed after fixes, including negative commitments, conditional proposals and missing approvals; these are not independent accuracy tests. The raw classifier scored 24/25 on a small synthetic holdout. No real-client productivity gains or accuracy are claimed.
 
-Example approved candidate L004: "I will send a revised implementation plan by Friday." Speaker/owner Amina; deadline Friday. L006 has no named owner or explicit deadline; both are null. The synthetic 25-example intent-classifier holdout yielded 24/25 before rule overrides. This limited test is not performance on real meetings and users must verify every result. No measured client time savings claimed.
+**Individual contribution and provenance.** This prototype was created with AI assistance and inspired by an earlier academic meeting summarization concept. The prospective author should describe only actual personal work (e.g. selecting the business workflow, testing locally, inspecting or modifying code, validating results and deploying). Do not claim independent authorship or completed deployment until verified.
 
-## Integration
-Start with a client-approved read-only transcript source and manual reviews. Export approved items from the app and map into CRM/ERP fields; future production adapter should verify the approval event, use idempotency, log only appropriate audit metadata, and never write unreviewed tasks. Deploy behind authenticated gateway with client SSO, TLS, agreed data handling, tenant controls, monitoring, rollback, and secrets management. Remote LLM optional, local inference default. Dockerfile included but not container-build tested.
+**Deployment and support approach.** Begin with a read-only, client-approved transcript source. Use a Docker deployment and health endpoint; run a private pilot behind authenticated access and TLS. Map human-approved JSON or CSV to the client's task management/ERP schema, adding a future authenticated adapter with idempotency and audit records. Monitor service health, extraction errors, correction rates and latency; maintain versioned releases and rollback. Agree on retention, residency, access and consent policies before using real data.
 
-## Contributions and limitations
-This is freshly constructed AI-assisted demonstration code. Explain features only after inspecting the source and running the demo yourself. Do not present it as prior individual work or a client engagement. No audio ingestion, real CRM write, public deployment, or real customer validation. Optional Groq remote transport mocked in tests; actual remote call requires own authorized configuration.
+**Scope.** This is a demonstration, not a production-ready platform. No real customer data, paid live provider verification, CRM write integration, production deployment or research publication. Browser smoke test remains to be run locally; Docker/Render deployment configuration is included but hosting has not been verified. Public demonstration should use fictional transcripts only.

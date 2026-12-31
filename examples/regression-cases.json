@@ -1,0 +1,152 @@
+[
+  {
+    "transcript": "Nadia: I will reconcile the invoices by Friday.",
+    "expected": "action",
+    "owner": "Nadia",
+    "deadline": "Friday"
+  },
+  {
+    "transcript": "Ravi: Omar will send the updated estimate by 5 PM.",
+    "expected": "action",
+    "owner": "Omar",
+    "deadline": "5 PM"
+  },
+  {
+    "transcript": "Leena: Please ask procurement to renew the contract.",
+    "expected": "action",
+    "owner": null,
+    "deadline": null
+  },
+  {
+    "transcript": "Ali: Could you investigate the failed imports, Sara?",
+    "expected": "action",
+    "owner": "Sara",
+    "deadline": null
+  },
+  {
+    "transcript": "Maya: Raj is responsible for closing the ticket by tomorrow.",
+    "expected": "action",
+    "owner": "Raj",
+    "deadline": "tomorrow"
+  },
+  {
+    "transcript": "Ben: I\u2019ll take care of the database migration next Tuesday.",
+    "expected": "action",
+    "owner": "Ben",
+    "deadline": "next Tuesday"
+  },
+  {
+    "transcript": "Chair: We have decided to postpone the launch.",
+    "expected": "decision",
+    "owner": null,
+    "deadline": null
+  },
+  {
+    "transcript": "Lead: Decision: use the existing vendor.",
+    "expected": "decision",
+    "owner": null,
+    "deadline": null
+  },
+  {
+    "transcript": "Nora: The committee approved the revised budget.",
+    "expected": "decision",
+    "owner": null,
+    "deadline": null
+  },
+  {
+    "transcript": "Sam: We are going with option B.",
+    "expected": "decision",
+    "owner": null,
+    "deadline": null
+  },
+  {
+    "transcript": "Nina: The vendor may miss the shipment deadline.",
+    "expected": "risk",
+    "owner": null,
+    "deadline": null
+  },
+  {
+    "transcript": "Omar: We are blocked until security approves the firewall change.",
+    "expected": "risk",
+    "owner": null,
+    "deadline": null
+  },
+  {
+    "transcript": "Lara: The server could run out of disk space.",
+    "expected": "risk",
+    "owner": null,
+    "deadline": null
+  },
+  {
+    "transcript": "Priya: We are waiting for approval of access.",
+    "expected": "risk",
+    "owner": null,
+    "deadline": null
+  },
+  {
+    "transcript": "Raj: Who owns the next release?",
+    "expected": "question",
+    "owner": null,
+    "deadline": null
+  },
+  {
+    "transcript": "Nadia: When does the contract expire?",
+    "expected": "question",
+    "owner": null,
+    "deadline": null
+  },
+  {
+    "transcript": "Bob: Is the client available next week?",
+    "expected": "question",
+    "owner": null,
+    "deadline": null
+  },
+  {
+    "transcript": "Amina: I will not send the invoice because it was already sent.",
+    "expected": "context",
+    "owner": null,
+    "deadline": null
+  },
+  {
+    "transcript": "Sam: Omar will not need to submit anything.",
+    "expected": "context",
+    "owner": null,
+    "deadline": null
+  },
+  {
+    "transcript": "Maya: I sent the final report yesterday.",
+    "expected": "context",
+    "owner": null,
+    "deadline": null
+  },
+  {
+    "transcript": "Dan: Good morning, thanks for joining.",
+    "expected": "context",
+    "owner": null,
+    "deadline": null
+  },
+  {
+    "transcript": "Sara: We discussed this at last week\u2019s meeting.",
+    "expected": "context",
+    "owner": null,
+    "deadline": null
+  },
+  {
+    "transcript": "Tariq: If the budget is approved, I will buy the equipment.",
+    "expected": "context",
+    "owner": null,
+    "deadline": null
+  },
+  {
+    "transcript": "Sara: I will submit the document before 15 January 2027.",
+    "expected": "action",
+    "owner": "Sara",
+    "deadline": "15 January 2027"
+  },
+  {
+    "transcript": "[09:30] Omar: I will update the spreadsheet by Friday.",
+    "expected": "action",
+    "owner": "Omar",
+    "deadline": "Friday"
+  }
+]

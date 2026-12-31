@@ -1,110 +1,115 @@
 # Meeting Action Studio
-**A grounded AI meeting-to-action prototype.** An additive new project for the existing [Meeting_Summarizer repository](https://github.com/ARBAZ1233678/Meeting_Summarizer). New work, not a past client implementation or evidence of the applicant's individual work. No real client data or credentials.
 
-## Run locally (Windows)
+**Evidence-backed meeting intelligence for business workflows.**
 
-From this folder:
+Meeting Action Studio is a functional, AI-assisted proof of concept that transforms an English meeting transcript into a reviewable summary, action candidates, decisions, risks and open questions. It retains the exact source evidence for each finding, extracts explicit owners and deadlines, and exports human-approved records. It is not a commercial client deployment or a finished production system.
+
+## Quick start (Windows PowerShell)
+
+Install Python 3.12 first if necessary (`winget install -e --id Python.Python.3.12`). Open the folder containing `server.py`, then run:
+
 ```powershell
-py -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe server.py
+py -3.12 -m venv .venv312; if ($LASTEXITCODE -eq 0) { .\.venv312\Scripts\python.exe -m pip install --only-binary=:all: -r requirements.txt; if ($LASTEXITCODE -eq 0) { .\.venv312\Scripts\python.exe server.py } }
 ```
-Open **http://127.0.0.1:8000**. Click **Load synthetic sample**, then **Analyze transcript**. Inspect source references, approve or reject each finding, correct owners/deadlines if needed, approve again, and download approved CSV or JSON.
 
-Linux/macOS: create the venv with `python3 -m venv .venv`, then use `.venv/bin/python` instead of the Windows executable. Python 3.11+; tested Python 3.12. No remote API key required for Local ML, and no external inference call in local mode.
+Open **http://127.0.0.1:8000**. Click **Load synthetic sample** and **Analyze transcript**. No API key or database is required. The pinned scikit-learn dependency is installed from a binary wheel; the command never starts the server after a failed install. For subsequent runs: `.\.venv312\Scripts\python.exe server.py`.
 
-## How the actual AI works
+Linux/macOS (Python 3.12):
 
-- **Intent classification:** scikit-learn trained pipeline, combining word and character n-gram TF-IDF features with logistic regression. 169 synthetic labelled training examples in five categories. This is genuine CPU-based machine learning, not a fake LLM response or rules alone. Conservative rules guard explicit commitments, plain questions and low-score unknowns.
-- **Extractive summary:** TF-IDF cosine centrality, modest intent/length signal and redundancy penalty select exact source turns.
-- **Owner and deadline:** explicit pattern extraction only, first-person commitment linked to named speaker or explicit assignment. Otherwise null. Deadline source phrase preserved, not guessed or normalized.
-- **Optional Groq LLM:** a genuine server-side HTTP call to Groq's OpenAI-compatible chat completions endpoint. Requires user-provided server key and explicit transcript transmission consent. Validates every quote against the exact source line ID, discards invalid findings, restricts output text to actual transcript (LLM selects and classifies; it cannot insert a paraphrase). No silent fake fallback.
-- **Human review:** approve/reject/undo per finding. Owner/deadline edits are marked human-edited and reset approval. Export only approved entries. No automatic sends or task assignment. CSV formula-like leading characters escaped, output DOM uses safe text rendering.
-
-Default local mode: offline after dependencies installed. English text only; no live audio or speech recognition. Small synthetic dataset, not a production-quality model. Ambiguity, multi-turn context, sarcasm and other languages require more data and evaluation. Confidence score is the raw classifier score before safeguards, not calibrated truth probability.
-
-### Optional Groq setup
-Use your own authorized key, verify current model availability and terms; service may have rate limits or costs. Do not commit keys or expose them in the browser. If configured, UI allows Groq selection:
-```powershell
-$env:GROQ_API_KEY="your-own-key"
-$env:GROQ_MODEL="openai/gpt-oss-20b"
-.\.venv\Scripts\python.exe server.py
+```bash
+python3.12 -m venv .venv
+.venv/bin/python -m pip install --only-binary=:all: -r requirements.txt
+.venv/bin/python server.py
 ```
-The model is configurable and not live-verified. Only send data authorized for that provider, check consent. Remote API transport is mocked in tests, not a live request. Local mode is independent.
 
-## Architecture and API
+## What it does
+
+- Dark split-pane workbench with line-numbered transcript editor, analysis console, responsive layout and keyboard-accessible review controls.
+- Local TF-IDF word/character n-grams and logistic regression classifier, complemented by explicit evidence rules for commitments, decisions, risks and questions.
+- Extractive summary using TF-IDF cosine similarity and diversity ranking; no generated claims in summary text.
+- Owner and deadline phrase extraction with null for unsupported fields; timestamped speaker parsing; relative dates are preserved rather than guessed.
+- Explicit safeguards for common negative commitments, hypothetical statements, tentative suggestions and approval dependencies. This is not a general negation or reasoning system.
+- Optional Groq classification, gated by explicit consent and exact source-line validation. The output uses source quotations, not unverified paraphrases.
+- Approve/reject/undo; editable action metadata; edits require reapproval. Only approved findings enter JSON exports; CSV exports only approved actions and neutralizes common formula prefixes.
+
+## Architecture
 
 ```text
-Transcript/TXT → API input validation → stable source IDs
-    → local trained ML / optional LLM
-    → exact evidence-bound findings + attribution
-    → human approve/reject/correct
-    → approved-only CSV or JSON → client's approved import adapter
+Browser (HTML, CSS, vanilla JS)
+      | POST /api/analyze
+Python HTTP service -> validation / line parsing
+      |                         |
+Local pipeline              Optional Groq
+TF-IDF + LR + rules         consent + evidence validation
+      |                         |
+      +--> structured evidence records <--+
+                  |
+       Human review / correction
+                  |
+           Approved CSV / JSON
 ```
 
-`GET /api/health` reports status, local and Groq configuration. `POST /api/analyze` content type application/json:
+| File | Responsibility |
+| --- | --- |
+| `app/training.py` | 169 hand-authored synthetic training examples; disjoint 25-example classifier holdout |
+| `app/engine.py` | Parsing, rule/ML classification, summary selection, attribution, provider validation |
+| `server.py` | HTTP routes, request limits, headers, local or remote engine selection |
+| `static/` | Responsive interface, review state, exports |
+| `tests/` | Original tests, regression suite, optional Chromium smoke test |
+| `examples/` | Fictional transcripts, recorded outputs, reproducible evaluation, technical case study |
+| `Dockerfile`, `render.yaml` | Python 3.12 non-root container and public demo configuration |
+
+## API
+
+`GET /api/health` returns readiness and available analysis modes. `GET /api/example` returns the bundled fictional transcript.
+
+`POST /api/analyze` accepts JSON. Example:
+
 ```json
-{"transcript":"Amina: I will send the revised plan by Friday.","mode":"local","consent":false}
+{"transcript":"Omar: I will send notes by Friday.","mode":"local","consent":false}
 ```
-Return includes schema_version, engine, engine_label, source lines (id/speaker/text), arrays summary/actions/decisions/risks/questions, warnings. Each finding has text, source_id, quote, speaker, owner, deadline, status and optional model_score. Raw API findings are pending; browser review generates approved-only downloads and preserves original evidence plus human_edited and reviewed flags. Full transcript excluded from approved JSON exports; approved quote may still be sensitive. No persistence or transcript logging on prototype server. Browser session is transient; editing transcript clears previous review. Limits 40,000 chars, 300 nonempty lines; API returns 400 invalid input, 403 cross-origin, 413 oversized, 415 media type, 502 provider errors.
 
-CSV headings: task, owner, deadline, source_id, evidence, owner_human_edited, deadline_human_edited, review_status. Use as an explicit approved-data interface; no direct CRM/ERP writes currently.
+Returns summary/actions/decisions/risks/questions arrays with exact source text, source_id, speaker, optional owner/deadline, review status and classification metadata. ML scores are not calibrated probabilities; rule-driven items are marked separately. Max 40,000 characters / 300 nonempty lines. No database or transcript storage is implemented. Server processes the transcript in memory; local mode does not call external AI. A hosted server still receives the transcript. Never submit confidential or unauthorized material to the public demo.
 
-## Client deployment and support plan
-1. Run a read-only pilot on de-identified, authorized transcripts with a labelled gold set created by client staff.
-2. Deploy behind an authenticated gateway using organization SSO, TLS, RBAC, tenant isolation, request limits and secret management. Do not expose this development HTTP server directly to untrusted Internet.
-3. Map reviewed JSON/CSV fields to existing ERP/CRM/task schema, initially manual imports. Later add client-specific adapter with dry-run, idempotency, approved fields, retries/backoff, audit events and user-confirmed writes.
-4. Agree data retention and residency; local ML avoids external AI, but the hosting server still receives transcript. No transcript stored to disk by app. Optional Groq transmits transcript externally after explicit consent. Avoid logging content; no sensitive client data used in demo.
-5. Monitor aggregate latency, reliability, precision/recall, human corrections and approved-task throughput; validate with authorized real examples before claiming time savings. Maintain rollback, incident owner and version control.
+## Testing and reproducible evidence
 
-Container option:
-```bash
-docker build -t meeting-action-studio .
-docker run --rm -p 127.0.0.1:8000:8000 meeting-action-studio
-```
-Dockerfile provided; container build not verified. This is not a production multi-tenant deployment.
-
-## Reproduce evaluation
 ```powershell
-.\.venv\Scripts\python.exe -m unittest discover -s tests -v
-.\.venv\Scripts\python.exe server.py --evaluate
+.\.venv312\Scripts\python.exe -m unittest discover -s tests -v
+.\.venv312\Scripts\python.exe server.py --evaluate
 ```
-25 independent hand-written synthetic holdout examples; raw classifier got 24 correct (96%) in offline test, one risk confused with decision. This is strictly a small synthetic intent classification metric, not production accuracy or evidence of business impact. Full matrix and scores in examples/model-evaluation.json. See examples/synthetic-case-study.md.
 
-Optional Chromium smoke-test script:
-```powershell
-.\.venv\Scripts\python.exe -m pip install playwright
-.\.venv\Scripts\python.exe -m playwright install chromium
-# server in another terminal: python server.py --port 8765
-.\.venv\Scripts\python.exe tests/browser_smoke.py
-```
-A browser binary was unavailable in the original cloud environment and download was blocked, so real browser execution could not be verified there; unit tests and the actual HTTP endpoint were exercised. Browser script is supplied for local rerun. No live deployment, no live Groq inference test.
+- 22/22 Python unit, HTTP and regression test methods passed in the build environment.
+- 25/25 previously identified synthetic regression cases pass classification and expected action metadata after the fixes. These were used for development and are **not independent accuracy evidence**. Before the changes, 21/25 labels were correct, with four additional metadata failures.
+- Raw ML classifier: 24/25 (96%) on the small disjoint synthetic holdout; this metric excludes rule overrides and does not represent real meetings.
+- A separate 21-line synthetic example now returns 7 actions, 4 decisions, 5 risks and 0 questions, matching the chosen expected source IDs; it was also used in development.
+- JS syntax check passed. Browser smoke test blocked by the build environment's administrator browser policy. Run it locally before sharing: install `playwright`, run `python -m playwright install chromium`, start `python server.py --port 8765` in a separate terminal, then `python tests/browser_smoke.py` using the same virtual environment.
+- Groq live API, Docker image build and actual hosted deployment have not been verified. Mock provider transport tests passed.
 
-## Add to your existing repository
-Public main base observed: `104d064ec1d8e7ea405364bba2e3f5f4521f22a8`. Existing historical BART/T5 paths, main.py and hybrid.py were LFS pointers in the verified checkout. Do not delete or replace them. This project is independent.
+Detailed evidence: `examples/unit-test-results.txt`, `examples/regression-results.json`, `examples/model-evaluation.json` and `examples/client-integration-analysis.json`.
 
-Extract ZIP in a separate folder, then in Windows PowerShell:
+## Public demo on Render
+
+1. Create a new GitHub repository and push this folder, not the virtual environment. `.gitignore` excludes environment and secret files.
+2. Go to https://dashboard.render.com/blueprints and create a Blueprint using the repository and `render.yaml`. Alternatively create a Web Service, select Docker runtime, choose the free instance if offered, and set health check `/api/health` and `PUBLIC_DEMO=1`.
+3. Verify the deployment is healthy, visit the generated URL, load the synthetic example, run analysis, review a finding, and export a CSV and JSON.
+4. Only after successful verification, put the actual live link in the README and case study. Free instances may sleep and have cold starts. Public demo is local ML only to prevent unauthenticated use of a paid API key. The demo is not hardened for hostile high-volume traffic.
+
+The app binds to `0.0.0.0` in Docker and honors Render's `PORT` variable. Reference: https://render.com/docs/blueprint-spec and https://render.com/docs/web-services.
+
+### Optional local Groq mode
+
+Keep the secret out of source control and screenshots. Use local/private authorized deployments only:
+
 ```powershell
-# Set these to actual locations
-$zip = "$HOME\Downloads\Meeting_Action_Studio.zip"
-$dest = "$HOME\Downloads\Meeting_Action_Studio"
-Expand-Archive -LiteralPath $zip -DestinationPath $dest
-cd "C:\path\to\Meeting_Summarizer"
-if (Test-Path .\meeting-action-studio) { throw "Directory already exists; inspect before copying." }
-Copy-Item -LiteralPath "$dest\meeting-action-studio" -Destination .\meeting-action-studio -Recurse
-git status --short
-cd .\meeting-action-studio
-py -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe -m unittest discover -s tests -v
-.\.venv\Scripts\python.exe server.py
+$env:GROQ_API_KEY="your-key"
+$env:GROQ_MODEL="openai/gpt-oss-20b"
+.\.venv312\Scripts\python.exe server.py
 ```
-After testing stop server (Ctrl+C), then:
-```powershell
-cd ..
-git add meeting-action-studio/
-git diff --cached --stat
-git commit -m "Add grounded meeting-to-action AI workflow prototype"
-git push origin HEAD
-```
-Push only using your authorized account and appropriate branch. No remote push performed: GitHub CLI authentication was absent when checked. Only the new additive folder is in the bundle.
+
+## Client integration and support plan
+
+Start with a read-only approved transcript source; map reviewed JSON/CSV to a client CRM, ERP or task management system. A production adapter would use an authenticated service identity, least privilege, idempotency, review audit events, retry policies, monitoring and a rollback path. Deploy behind a TLS-enabled authenticated gateway with client-approved retention and residency policies. Test representative meetings and measure extraction precision/recall, reviewer correction rates and workflow time before a pilot. Add tenant isolation, rate limiting, observability, access controls and load testing before real customer use. No live CRM/ERP write, SSO, audio transcription, T5/BART integration, or real client deployment is implemented.
+
+## Provenance
+
+This is a new AI-assisted prototype, distinct from the earlier incomplete academic meeting summarizer. The earlier academic concept inspired the business workflow. Do not claim the prototype was previously delivered to a client or individually written without assistance. Personal contribution should be described based on actual design decisions, code changes, local verification and deployment work performed by the author.
